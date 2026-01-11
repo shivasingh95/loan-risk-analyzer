@@ -1,0 +1,7 @@
+Interest Rate: 11% per annum.
+
+Default Period:
+The loan shall be treated as overdue after 60 days of non-payment.
+
+Penalty Clause:
+Late payment penalty may apply as decided by the lender.

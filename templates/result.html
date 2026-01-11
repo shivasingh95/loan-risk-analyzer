@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Risk Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Loan Risk Analysis Report</h2>
+
+    {% if result.risk_report and result.risk_report|length > 0 %}
+        <table>
+            <tr>
+                <th>Clause</th>
+                <th>Status</th>
+                <th>Risk Level</th>
+                <th>Explanation</th>
+            </tr>
+
+            {% for clause, data in result.risk_report.items() %}
+            <tr>
+                <td>{{ clause }}</td>
+                <td>{{ data.status }}</td>
+
+                <td class="
+                    {% if data.risk == 'LOW' %}risk-low
+                    {% elif data.risk == 'MEDIUM' %}risk-medium
+                    {% else %}risk-high
+                    {% endif %}
+                ">
+                    {{ data.risk }}
+                </td>
+
+                <td>
+                    {{ data.reason }}
+
+                    {% if data.semantic_similarity is defined %}
+                        <br>
+                        <small>
+                            Semantic similarity score:
+                            {{ data.semantic_similarity }}
+                        </small>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p><strong>No risk data generated.</strong></p>
+        <p>
+            This usually means clause extraction failed or
+            the uploaded PDF contains no readable text.
+        </p>
+    {% endif %}
+
+    <a href="/">← Analyze another loan</a>
+</div>
+
+</body>
+</html>

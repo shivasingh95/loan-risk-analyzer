@@ -1,0 +1,7 @@
+Interest Rate: 9% per annum.
+
+Default Period:
+The loan shall be considered in default after 90 days of non-payment.
+
+Penalty Clause:
+A late payment penalty of 2% per month shall be charged on overdue amounts.
